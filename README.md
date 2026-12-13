@@ -24,7 +24,7 @@ All mutual informations are in nats. All computations use PyTorch in
 ## Using the framework for your own problem
 
 The quickest start is the minimal example, a relay network with a direct
-link, about 40 lines of code:
+link, about 30 lines of code:
 
     uv sync
     uv run python examples/minimal.py
@@ -122,6 +122,15 @@ the Armijo rule.
 | `mac-weighted-sum-rate` | two-user MIMO MAC, weighted sum-rate |
 | `wiretap-secrecy` | MIMO wiretap channel |
 | `multihop-relay` | multi-hop relay network |
+
+### Reproducibility
+
+All ten experiments were rerun in a fresh environment installed from
+`uv.lock` and compared array by array with the stored results. Every array
+was bit-identical, except the recorded run times. The check was made on the
+machine and operating system that produced the stored results (macOS on
+arm64, CPU, double precision); on another platform, differences at the level
+of rounding errors are possible.
 
 ### Shared code
 
