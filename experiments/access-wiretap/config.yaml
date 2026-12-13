@@ -1,0 +1,54 @@
+# IEEE Access version of experiments/wiretap-secrecy.
+# Same model, inputs, starts and budgets as the ITW 2027 experiment; the only
+# change is the acceptance rule of the line search (see "optimization").
+experiment:
+  name: "access-wiretap"
+  description: >
+    MIMO wiretap channel on one fixed channel realization. The precoder F is
+    optimized by projected gradient ascent with a backtracking line search to
+    maximize L_lam = I(S;Y) - lam * I(S;Z) under a total power constraint, for
+    a grid of lam. lam = 1 is an achievable secrecy rate with a Gaussian input;
+    lam = 0 is compared with the water-filling capacity. A separate check with
+    a single-antenna legitimate receiver is compared with the closed-form
+    secrecy capacity.
+
+model:
+  # Channel and equal-power initial precoder of the submitted ITW paper
+  # (d = 4 at the transmitter, the receiver and the eavesdropper; Rayleigh,
+  # unit variance), stored in this folder.
+  channel_file: "inputs/channel.npz"
+  noise_var: 1.0
+  total_power: 8.0          # ||F||_F^2 <= P
+
+sweep:
+  lam_grid: [0.0, 0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 5.0]
+  trajectory_lam: 1.0       # the lam whose start-0 trajectory is plotted
+
+misome_check:
+  # Legitimate receiver with one antenna: its channel is the first row of H_Y;
+  # the eavesdropper keeps H_Z. lam = 1. Compared with the closed-form secrecy
+  # capacity (Khisti and Wornell, Part I, Theorem 2).
+  receiver_row: 0
+
+optimization:
+  max_iters: 5000           # budget; runs end earlier when no step increases the
+  eta0: 0.01                # objective in double precision (step_underflow)
+  grow: 1.2
+  shrink: 0.5
+  max_backtrack: 30
+  eta_min: 1.0e-14
+  # Line search of the IEEE Access version: Armijo rule along the projection arc,
+  #   f(cand) - f(x) >= armijo_sigma * Re<grad f(x), cand - x>,
+  # with the trial step of each iteration clipped to a fixed interval (the
+  # interval is so wide that it never binds in these runs).
+  armijo_sigma: 1.0e-4
+  eta_trial_min: 1.0e-30
+  eta_trial_max: 1.0e+30
+  stop_window: 0            # no early stopping
+  stop_rtol: 0.0
+
+initialization:
+  # Start 0: the equal-power scaled-identity precoder (F_init in the channel file).
+  # Starts 1..num_random: i.i.d. CN(0,1) entries scaled to ||F||_F^2 = P.
+  num_random: 20
+  seed: 20261212            # start s uses torch.Generator().manual_seed(seed + s)

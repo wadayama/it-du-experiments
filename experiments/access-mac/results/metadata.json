@@ -1,0 +1,230 @@
+{
+ "config": {
+  "experiment": {
+   "name": "access-mac",
+   "description": "Two-user MIMO MAC on one fixed channel realization. The precoders F1, F2 are optimized by projected gradient ascent with a backtracking line search to maximize the weighted sum-rate U_w = (w1 - w2) I1 + w2 I12 under a sum power constraint. The result is compared with the global optimum of the equivalent concave problem in the input covariances.\n"
+  },
+  "model": {
+   "channel_file": "inputs/channel.npz",
+   "noise_var": 1.0,
+   "total_power": 8.0
+  },
+  "weights": [
+   {
+    "name": "w21",
+    "w1": 2.0,
+    "w2": 1.0
+   },
+   {
+    "name": "w11",
+    "w1": 1.0,
+    "w2": 1.0
+   }
+  ],
+  "optimization": {
+   "max_iters": 5000,
+   "eta0": 0.01,
+   "grow": 1.2,
+   "shrink": 0.5,
+   "max_backtrack": 30,
+   "eta_min": 1e-14,
+   "armijo_sigma": 0.0001,
+   "eta_trial_min": 1e-30,
+   "eta_trial_max": 1e+30,
+   "stop_window": 50,
+   "stop_rtol": 1e-12
+  },
+  "initialization": {
+   "num_random": 20,
+   "seed": 20261212
+  },
+  "benchmark": {
+   "solver": "CLARABEL"
+  }
+ },
+ "environment": {
+  "timestamp_utc": "2026-12-13T03:26:37+00:00",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "packages": {
+   "torch": "2.15.0",
+   "numpy": "2.5.5",
+   "cvxpy": "1.9.4",
+   "clarabel": "0.11.1",
+   "scipy": "1.18.1",
+   "cmi-dag": "0.6.0"
+  },
+  "cmi_dag_commit": "ba7abaae7ba4a6e82110ea422f60331a67bceb64",
+  "repository": {
+   "commit": "01def61664f76ec8c5e8f2b81d1c7fa6fac03064",
+   "dirty": true
+  }
+ },
+ "durations_s": {
+  "w21_benchmark_s": 0.033834166009910405,
+  "w21_pga_all_starts_s": 1.6909766659955494,
+  "w11_benchmark_s": 0.021376707998570055,
+  "w11_pga_all_starts_s": 3.4341359169920906
+ },
+ "summary": {
+  "w21": {
+   "w1": 2.0,
+   "w2": 1.0,
+   "benchmark": {
+    "solver_status": "optimal",
+    "value_solver": 18.786786997840238,
+    "value_at_feasible_point": 18.786786997840235,
+    "fw_gap": 0.00012564997313635473,
+    "upper_bound": 18.78691264781337,
+    "I1_I2_I12": [
+     8.523998508306747,
+     2.034037619522284,
+     10.262788489533488
+    ]
+   },
+   "pga": {
+    "start0_initial_U": 15.118737600613787,
+    "start0_final_U": 18.7867873019649,
+    "start0_final_I1_I2_I12": [
+     8.523993644655222,
+     2.0340496162321617,
+     10.262793657309675
+    ],
+    "start0_num_iters": 46,
+    "all_starts_final_U_min": 18.786787301964893,
+    "all_starts_final_U_max": 18.786787301964914,
+    "all_starts_final_U_mean": 18.786787301964903,
+    "start0_fw_gap": 2.877698079828406e-13,
+    "all_starts_fw_gap_max": 1.745270594710746e-12,
+    "stop_reasons": [
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow"
+    ],
+    "num_iters": [
+     46,
+     47,
+     45,
+     46,
+     47,
+     45,
+     45,
+     46,
+     46,
+     46,
+     45,
+     46,
+     45,
+     46,
+     44,
+     47,
+     47,
+     46,
+     45,
+     47,
+     47
+    ]
+   },
+   "gap_to_benchmark_start0": -3.0412466500706614e-07,
+   "gap_to_benchmark_worst_start": -3.041246579016388e-07
+  },
+  "w11": {
+   "w1": 1.0,
+   "w2": 1.0,
+   "benchmark": {
+    "solver_status": "optimal",
+    "value_solver": 10.425148652148037,
+    "value_at_feasible_point": 10.425148652148039,
+    "fw_gap": 0.0005338557688117085,
+    "upper_bound": 10.42568250791685,
+    "I1_I2_I12": [
+     8.113219026649071,
+     2.6280881557277556,
+     10.425148652148039
+    ]
+   },
+   "pga": {
+    "start0_initial_U": 8.815313361106723,
+    "start0_final_U": 10.425148877702908,
+    "start0_final_I1_I2_I12": [
+     8.113259864411184,
+     2.6280794812331036,
+     10.425148877702908
+    ],
+    "start0_num_iters": 114,
+    "all_starts_final_U_min": 10.425148877702902,
+    "all_starts_final_U_max": 10.425148877702911,
+    "all_starts_final_U_mean": 10.425148877702906,
+    "start0_fw_gap": 6.52811138479592e-14,
+    "all_starts_fw_gap_max": 8.126832540256146e-14,
+    "stop_reasons": [
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow"
+    ],
+    "num_iters": [
+     114,
+     117,
+     111,
+     112,
+     110,
+     111,
+     114,
+     116,
+     118,
+     125,
+     110,
+     115,
+     109,
+     113,
+     111,
+     112,
+     114,
+     113,
+     111,
+     111,
+     117
+    ]
+   },
+   "gap_to_benchmark_start0": -2.2555486900444066e-07,
+   "gap_to_benchmark_worst_start": -2.2555486367537014e-07
+  }
+ },
+ "units": "nats"
+}

@@ -1,0 +1,36 @@
+experiment:
+  name: "access-pga-toolbox-check"
+  description: >
+    Check that the two public libraries alone reproduce results of the paper:
+    cmi-dag (declaration of the DAG, conditional MIs) and pga-toolbox (projected
+    gradient ascent with the Armijo rule along the projection arc, projection
+    onto the power constraint). No code of experiments/common is used. Two
+    problems are solved from the same 21 starting points as the reference
+    experiments, and the final values are compared with the stored results.
+
+# Inputs (channels, starting points, constraint levels) and reference values
+# are read from the result files of the reference experiments, which are not
+# modified.
+problems:
+  single_link:
+    reference: "access-verification"   # I(S;Y), reference: water-filling capacity
+  mac_wsr:
+    reference: "access-mac"            # U = (w1 - w2) I1 + w2 I12
+    weights_name: "w21"                # w1 = 2, w2 = 1 (the case shown in the paper)
+
+optimization:
+  # pga_toolbox.pga_ascent_armijo. The parameters are those of the paper:
+  # sigma = 1e-4, backtracking factor 0.5, growth factor 1.2, first trial
+  # step 0.01. pga-toolbox opens every iteration (also the first) with the
+  # trial step min(e * grow, e_max), so e0 = first_trial_step / grow.
+  c: 1.0e-4
+  shrink: 0.5
+  grow: 1.2
+  first_trial_step: 0.01
+  e_min: 1.0e-14            # the run ends when the step falls below e_min
+  e_max: 1.0e+30
+  max_bt: 30
+  max_iter: 5000
+
+# No random numbers are drawn in this experiment: the starting points are those
+# stored by the reference experiments (their seeds are recorded there).

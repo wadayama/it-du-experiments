@@ -1,0 +1,76 @@
+{
+ "config": {
+  "experiment": {
+   "name": "access-verification",
+   "description": "Correctness checks of the pipeline (K-recursion, log-det read-out, reverse-mode AD, projected gradient method) against closed forms on small problems: single-link MIMO (water-filling capacity, Palomar-Verdu gradient), finite differences, a virtual-edge formulation of the same problem, and the closed-form covariance of a diamond network.\n"
+  },
+  "model": {
+   "d": 3,
+   "channel_sigma2": 2.0,
+   "noise_var": 0.25,
+   "total_power": 5.0,
+   "channel_seed": 20261213,
+   "virtual_edge_eps": 1e-08
+  },
+  "diamond": {
+   "d": 2,
+   "noise_var": 0.09,
+   "seed": 20261214
+  },
+  "gradient_check": {
+   "num_points": 5,
+   "num_directions": 5,
+   "fd_step": 1e-06,
+   "seed": 20261215
+  },
+  "optimization": {
+   "max_iters": 5000,
+   "eta0": 0.01,
+   "grow": 1.2,
+   "shrink": 0.5,
+   "max_backtrack": 30,
+   "eta_min": 1e-14,
+   "stop_window": 0,
+   "stop_rtol": 0.0,
+   "armijo_sigma": 0.0001,
+   "eta_trial_min": 1e-30,
+   "eta_trial_max": 1e+30
+  },
+  "initialization": {
+   "num_random": 20,
+   "seed": 20261212
+  }
+ },
+ "environment": {
+  "timestamp_utc": "2026-12-13T03:28:20+00:00",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "packages": {
+   "torch": "2.15.0",
+   "numpy": "2.5.5",
+   "cvxpy": "1.9.4",
+   "clarabel": "0.11.1",
+   "scipy": "1.18.1",
+   "cmi-dag": "0.6.0"
+  },
+  "cmi_dag_commit": "ba7abaae7ba4a6e82110ea422f60331a67bceb64",
+  "repository": {
+   "commit": "01def61664f76ec8c5e8f2b81d1c7fa6fac03064",
+   "dirty": true
+  }
+ },
+ "duration_s": 0.7219764170004055,
+ "summary": {
+  "direct_final_min": 8.412981167229034,
+  "direct_final_max": 8.41298116722907,
+  "direct_max_abs_gap_to_waterfilling": 3.730349362740526e-14,
+  "virtual_final_min": 8.412980530052629,
+  "virtual_final_max": 8.412980530052678,
+  "virtual_max_abs_gap_to_waterfilling": 6.371764040835615e-07,
+  "pv_rel_error_max": 2.260382992610085e-14,
+  "fd_rel_error_max": 8.218753774101111e-06,
+  "diamond_cov_max_abs_error": 8.881784197001252e-15,
+  "diamond_mi_abs_error": 8.881784197001252e-15
+ },
+ "units": "nats"
+}

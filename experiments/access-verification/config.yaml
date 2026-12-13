@@ -1,0 +1,49 @@
+experiment:
+  name: "access-verification"
+  description: >
+    Correctness checks of the pipeline (K-recursion, log-det read-out,
+    reverse-mode AD, projected gradient method) against closed forms on small
+    problems: single-link MIMO (water-filling capacity, Palomar-Verdu gradient),
+    finite differences, a virtual-edge formulation of the same problem, and the
+    closed-form covariance of a diamond network.
+
+model:
+  d: 3                      # antennas at the transmitter and the receiver
+  channel_sigma2: 2.0       # i.i.d. CN(0, channel_sigma2) channel entries
+  noise_var: 0.25
+  total_power: 5.0          # ||F||_F^2 <= P
+  channel_seed: 20261213
+  virtual_edge_eps: 1.0e-8  # noise variance at the virtual transmit node
+
+diamond:
+  # S -> A, S -> B, (A, B) -> Y with i.i.d. CN(0, 1) edge matrices and noise
+  # variance noise_var at A, B and Y. Checked: covariances and I(S;Y) against
+  # the closed form (I - A)^{-1} D (I - A)^{-H}.
+  d: 2
+  noise_var: 0.09
+  seed: 20261214
+
+gradient_check:
+  num_points: 5             # random feasible precoders at which gradients are compared
+  num_directions: 5         # random directions per point for the finite-difference check
+  fd_step: 1.0e-6           # central-difference step
+  seed: 20261215
+
+optimization:
+  max_iters: 5000           # budget; runs end earlier when no step is accepted
+  eta0: 0.01
+  grow: 1.2
+  shrink: 0.5
+  max_backtrack: 30
+  eta_min: 1.0e-14
+  stop_window: 0
+  stop_rtol: 0.0
+  armijo_sigma: 1.0e-4      # Armijo rule along the projection arc
+  eta_trial_min: 1.0e-30
+  eta_trial_max: 1.0e+30
+
+initialization:
+  # Start 0: scaled identity with ||F||_F^2 = P.
+  # Starts 1..num_random: i.i.d. CN(0,1) entries scaled to ||F||_F^2 = P.
+  num_random: 20
+  seed: 20261212            # start s uses torch.Generator().manual_seed(seed + s)

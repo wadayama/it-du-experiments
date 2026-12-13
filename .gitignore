@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Regenerated outputs of scripts/
+figures/
+tables/
+
+# OS / editor
+.DS_Store
+*~

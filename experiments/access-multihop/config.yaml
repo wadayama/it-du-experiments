@@ -1,0 +1,68 @@
+# IEEE Access version of experiments/multihop-relay.
+# Same model, inputs, starts and budgets as the ITW 2027 experiment; the only
+# change is the acceptance rule of the line search (see "optimization").
+experiment:
+  name: "access-multihop"
+  description: >
+    Two sources, nine MIMO relays in three layers, one sink. Each relay applies
+    a relay precoding matrix under its own radiated-power constraint
+    tr(F K F^H) <= P_relay, handled by sequential whitening. The weighted
+    sum-rate U_w = (w1 - w2) I1 + w2 I12 from the sources to the sink is
+    maximized by projected gradient ascent with a backtracking line search and
+    compared with scalar-gain amplify-and-forward relays.
+
+model:
+  n_relay_layers: 3
+  layer_width: 3            # relays per layer  ->  2 + 9 + 1 = 12 nodes
+  d: 4                      # antennas per node
+  edge_prob: 0.6            # probability of an edge between adjacent layers
+  skip_decay: 0.5           # an edge spanning k layers has probability edge_prob * skip_decay^(k-1)
+  channel_sigma2: 1.0       # i.i.d. CN(0, channel_sigma2) channel entries on every edge
+  noise_var: 1.0
+  p_relay: 4.0              # radiated power budget of each relay (= power of one source, tr(I_4))
+  network_seed: 7           # same seed value as the submitted experiment; see network.py for the
+                            # generation rule and the validity conditions (fixed in advance)
+
+weights:
+  - {name: "w21", w1: 2.0, w2: 1.0}
+  - {name: "w11", w1: 1.0, w2: 1.0}
+
+# Relay structures that are optimized. "conventional AF" (full power, zero
+# phase, no optimization) is always evaluated as an additional baseline.
+structures: ["matrix", "scalar"]
+
+optimization:
+  # The objective rises quickly and then creeps upward very slowly: from the
+  # equal-power start it reaches 96.5 % of its 3000-iteration value after 100
+  # iterations and 99.8 % after 1000, and a trial run of 20000 iterations was
+  # still increasing. A fixed budget is therefore used for all starts, and one
+  # long run (below) quantifies what the budget leaves on the table.
+  max_iters: 1000
+  eta0: 0.01
+  grow: 1.2
+  shrink: 0.5
+  max_backtrack: 30
+  eta_min: 1.0e-14
+  # Line search of the IEEE Access version: Armijo rule along the projection arc,
+  #   f(cand) - f(x) >= armijo_sigma * Re<grad f(x), cand - x>,
+  # with the trial step of each iteration clipped to a fixed interval (the
+  # interval is so wide that it never binds in these runs).
+  armijo_sigma: 1.0e-4
+  eta_trial_min: 1.0e-30
+  eta_trial_max: 1.0e+30
+  stop_window: 0            # 0 = no early stopping: every run uses the full budget, so that all
+  stop_rtol: 0.0            # trajectories in the figure have the same length
+
+long_run:
+  # One extra run of start 0 with a much larger budget, to measure the slow tail.
+  weights: "w21"
+  structure: "matrix"
+  max_iters: 20000
+
+initialization:
+  # Start 0: the conventional AF design (scalar: ghat = sqrt(P_relay); matrix:
+  # the whitened matrices that realize the same design).
+  # Starts 1..num_random: i.i.d. CN(0,1) entries, each relay variable scaled to
+  # norm sqrt(P_relay) (full power).
+  num_random: 20
+  seed: 20261212            # start s uses torch.Generator().manual_seed(seed + s)

@@ -1,0 +1,419 @@
+{
+ "config": {
+  "experiment": {
+   "name": "access-multihop-ensemble",
+   "description": "The experiment of experiments/access-multihop (weights (2,1), matrix AF and optimized scalar AF from 21 starting points each, plus full-power scalar AF) is repeated on 10 networks drawn by the same rule. The networks are taken in the order in which the rule produces them and all of them are reported.\n"
+  },
+  "ensemble": {
+   "num_networks": 10,
+   "first_seed": 7,
+   "num_workers": 10
+  },
+  "model": {
+   "n_relay_layers": 3,
+   "layer_width": 3,
+   "d": 4,
+   "edge_prob": 0.6,
+   "skip_decay": 0.5,
+   "channel_sigma2": 1.0,
+   "noise_var": 1.0,
+   "p_relay": 4.0
+  },
+  "weights": {
+   "name": "w21",
+   "w1": 2.0,
+   "w2": 1.0
+  },
+  "structures": [
+   "matrix",
+   "scalar"
+  ],
+  "optimization": {
+   "max_iters": 1000,
+   "eta0": 0.01,
+   "grow": 1.2,
+   "shrink": 0.5,
+   "max_backtrack": 30,
+   "eta_min": 1e-14,
+   "armijo_sigma": 0.0001,
+   "eta_trial_min": 1e-30,
+   "eta_trial_max": 1e+30,
+   "stop_window": 0,
+   "stop_rtol": 0.0
+  },
+  "initialization": {
+   "num_random": 20,
+   "seed": 20261212
+  }
+ },
+ "environment": {
+  "timestamp_utc": "2026-12-13T04:55:51+00:00",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "packages": {
+   "torch": "2.15.0",
+   "numpy": "2.5.5",
+   "cvxpy": "1.9.4",
+   "clarabel": "0.11.1",
+   "scipy": "1.18.1",
+   "cmi-dag": "0.6.0"
+  },
+  "cmi_dag_commit": "ba7abaae7ba4a6e82110ea422f60331a67bceb64",
+  "repository": {
+   "commit": "c1dfb85ebd2c5cc93c8433106f5b3504208e5c07",
+   "dirty": true
+  }
+ },
+ "wall_time_s": 798.9121627500281,
+ "network_seeds": [
+  17,
+  20,
+  33,
+  34,
+  54,
+  59,
+  63,
+  65,
+  99,
+  100
+ ],
+ "rejected_seeds": [
+  {
+   "seed": 7,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 8,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 9,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 10,
+   "reason": "relay 3 has no outgoing edge"
+  },
+  {
+   "seed": 11,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 12,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 13,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 14,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 15,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 16,
+   "reason": "relay 7 has no outgoing edge"
+  },
+  {
+   "seed": 18,
+   "reason": "relay 7 has no outgoing edge"
+  },
+  {
+   "seed": 19,
+   "reason": "relay 6 has no incoming edge"
+  },
+  {
+   "seed": 21,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 22,
+   "reason": "relay 5 has no outgoing edge"
+  },
+  {
+   "seed": 23,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 24,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 25,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 26,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 27,
+   "reason": "relay 4 has no incoming edge"
+  },
+  {
+   "seed": 28,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 29,
+   "reason": "relay 6 has no outgoing edge"
+  },
+  {
+   "seed": 30,
+   "reason": "relay 4 has no incoming edge"
+  },
+  {
+   "seed": 31,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 32,
+   "reason": "relay 4 has no incoming edge"
+  },
+  {
+   "seed": 35,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 36,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 37,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 38,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 39,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 40,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 41,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 42,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 43,
+   "reason": "relay 10 has no outgoing edge"
+  },
+  {
+   "seed": 44,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 45,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 46,
+   "reason": "relay 10 has no outgoing edge"
+  },
+  {
+   "seed": 47,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 48,
+   "reason": "relay 4 has no incoming edge"
+  },
+  {
+   "seed": 49,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 50,
+   "reason": "source 1 has no outgoing edge"
+  },
+  {
+   "seed": 51,
+   "reason": "relay 4 has no outgoing edge"
+  },
+  {
+   "seed": 52,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 53,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 55,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 56,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 57,
+   "reason": "relay 7 has no outgoing edge"
+  },
+  {
+   "seed": 58,
+   "reason": "relay 10 has no outgoing edge"
+  },
+  {
+   "seed": 60,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 61,
+   "reason": "source 1 has no outgoing edge"
+  },
+  {
+   "seed": 62,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 64,
+   "reason": "relay 10 has no outgoing edge"
+  },
+  {
+   "seed": 66,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 67,
+   "reason": "relay 10 has no outgoing edge"
+  },
+  {
+   "seed": 68,
+   "reason": "source 1 has no outgoing edge"
+  },
+  {
+   "seed": 69,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 70,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 71,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 72,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 73,
+   "reason": "relay 10 has no outgoing edge"
+  },
+  {
+   "seed": 74,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 75,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 76,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 77,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 78,
+   "reason": "relay 3 has no outgoing edge"
+  },
+  {
+   "seed": 79,
+   "reason": "relay 5 has no outgoing edge"
+  },
+  {
+   "seed": 80,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 81,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 82,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 83,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 84,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 85,
+   "reason": "relay 4 has no incoming edge"
+  },
+  {
+   "seed": 86,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 87,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 88,
+   "reason": "relay 3 has no incoming edge"
+  },
+  {
+   "seed": 89,
+   "reason": "relay 10 has no outgoing edge"
+  },
+  {
+   "seed": 90,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 91,
+   "reason": "relay 4 has no incoming edge"
+  },
+  {
+   "seed": 92,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 93,
+   "reason": "relay 2 has no outgoing edge"
+  },
+  {
+   "seed": 94,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 95,
+   "reason": "relay 8 has no outgoing edge"
+  },
+  {
+   "seed": 96,
+   "reason": "relay 2 has no incoming edge"
+  },
+  {
+   "seed": 97,
+   "reason": "relay 9 has no outgoing edge"
+  },
+  {
+   "seed": 98,
+   "reason": "relay 2 has no incoming edge"
+  }
+ ],
+ "units": "nats"
+}

@@ -1,0 +1,72 @@
+{
+ "config": {
+  "experiment": {
+   "name": "access-basic-topologies",
+   "description": "End-to-end MI maximization by the projected gradient method (Armijo rule) on two small networks. Diamond: the source reaches the sink through two noisy branches; the two branch precoders share a power budget; the optimum is known in closed form (water-filling on an equivalent single link with colored noise). Two-hop relay: the relay precoding matrix is optimized under a radiated-power constraint handled by whitening; no closed form is used as a reference.\n"
+  },
+  "diamond": {
+   "d": 2,
+   "noise_var": 0.09,
+   "total_power": 4.0,
+   "seed": 20261214
+  },
+  "relay": {
+   "d": 3,
+   "channel_sigma2": 1.0,
+   "noise_var": 0.16,
+   "p_relay": 3.0,
+   "channel_seed": 20261216
+  },
+  "optimization": {
+   "max_iters": 5000,
+   "eta0": 0.01,
+   "grow": 1.2,
+   "shrink": 0.5,
+   "max_backtrack": 30,
+   "eta_min": 1e-14,
+   "stop_window": 0,
+   "stop_rtol": 0.0,
+   "armijo_sigma": 0.0001,
+   "eta_trial_min": 1e-30,
+   "eta_trial_max": 1e+30
+  },
+  "initialization": {
+   "num_random": 20,
+   "seed": 20261212
+  }
+ },
+ "environment": {
+  "timestamp_utc": "2026-12-13T05:16:01+00:00",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "packages": {
+   "torch": "2.15.0",
+   "numpy": "2.5.5",
+   "cvxpy": "1.9.4",
+   "clarabel": "0.11.1",
+   "scipy": "1.18.1",
+   "cmi-dag": "0.6.0"
+  },
+  "cmi_dag_commit": "ba7abaae7ba4a6e82110ea422f60331a67bceb64",
+  "repository": {
+   "commit": "c1dfb85ebd2c5cc93c8433106f5b3504208e5c07",
+   "dirty": true
+  }
+ },
+ "duration_s": 20.726461375015788,
+ "summary": {
+  "diamond": {
+   "reference": 5.973753130312477,
+   "final_min": 5.973753130312472,
+   "final_max": 5.9737531303124936,
+   "max_abs_gap": 1.687538997430238e-14
+  },
+  "relay": {
+   "final_min": 5.257372239714302,
+   "final_max": 5.257372239714989,
+   "start0_initial": 4.682910768856971,
+   "max_radiated_power": 3.000000000000001
+  }
+ },
+ "units": "nats"
+}

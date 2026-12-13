@@ -1,0 +1,49 @@
+# Ensemble of random multi-hop relay networks (IEEE Access version).
+# Same generation rule, model, optimizer settings and starting points as
+# experiments/access-multihop; only the network realization changes.
+experiment:
+  name: "access-multihop-ensemble"
+  description: >
+    The experiment of experiments/access-multihop (weights (2,1), matrix AF and
+    optimized scalar AF from 21 starting points each, plus full-power scalar AF)
+    is repeated on 10 networks drawn by the same rule. The networks are taken in
+    the order in which the rule produces them and all of them are reported.
+
+ensemble:
+  num_networks: 10
+  # Network 1 is the first valid network at seeds first_seed, first_seed + 1, ...
+  # (this is the network of experiments/access-multihop). Network k + 1 is the
+  # first valid network at seeds (seed used by network k) + 1, ... . The rule
+  # and the number of networks were fixed before any of these runs.
+  first_seed: 7
+  num_workers: 10           # one process per network; each process uses one thread
+
+model:                      # identical to experiments/access-multihop
+  n_relay_layers: 3
+  layer_width: 3
+  d: 4
+  edge_prob: 0.6
+  skip_decay: 0.5
+  channel_sigma2: 1.0
+  noise_var: 1.0
+  p_relay: 4.0
+
+weights: {name: "w21", w1: 2.0, w2: 1.0}
+structures: ["matrix", "scalar"]
+
+optimization:               # identical to experiments/access-multihop
+  max_iters: 1000
+  eta0: 0.01
+  grow: 1.2
+  shrink: 0.5
+  max_backtrack: 30
+  eta_min: 1.0e-14
+  armijo_sigma: 1.0e-4
+  eta_trial_min: 1.0e-30
+  eta_trial_max: 1.0e+30
+  stop_window: 0
+  stop_rtol: 0.0
+
+initialization:             # identical to experiments/access-multihop
+  num_random: 20
+  seed: 20261212

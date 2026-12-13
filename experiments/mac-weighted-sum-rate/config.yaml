@@ -1,0 +1,42 @@
+experiment:
+  name: "mac-weighted-sum-rate"
+  description: >
+    Two-user MIMO MAC on one fixed channel realization. The precoders F1, F2
+    are optimized by projected gradient ascent with a backtracking line search
+    to maximize the weighted sum-rate U_w = (w1 - w2) I1 + w2 I12 under a sum
+    power constraint. The result is compared with the global optimum of the
+    equivalent concave problem in the input covariances.
+
+model:
+  # Channel and equal-power initial precoders of the submitted ITW paper
+  # (d = 4, Rayleigh, unit variance), stored in this folder.
+  channel_file: "inputs/channel.npz"
+  noise_var: 1.0
+  total_power: 8.0          # ||F1||_F^2 + ||F2||_F^2 <= P
+
+# Each entry is one optimization problem. The first is the one shown in the
+# paper; the second (w1 = w2) is the sum-rate, whose optimum is the sum capacity
+# under the sum power constraint.
+weights:
+  - {name: "w21", w1: 2.0, w2: 1.0}
+  - {name: "w11", w1: 1.0, w2: 1.0}
+
+optimization:
+  max_iters: 5000           # maximum number of accepted iterations
+  eta0: 0.01                # initial step size
+  grow: 1.2                 # step multiplier after an accepted step
+  shrink: 0.5               # step multiplier after a rejected step
+  max_backtrack: 30
+  eta_min: 1.0e-14
+  stop_window: 50           # stop when the gain over this many iterations ...
+  stop_rtol: 1.0e-12        # ... is below stop_rtol * |U|
+
+initialization:
+  # Start 0: the equal-power scaled-identity precoders of the submitted paper
+  # (F1_init, F2_init in the channel file). Its trajectory is the one plotted.
+  # Starts 1..num_random: i.i.d. CN(0,1) entries scaled to total power P.
+  num_random: 20
+  seed: 20261212            # start s uses torch.Generator().manual_seed(seed + s)
+
+benchmark:
+  solver: "CLARABEL"

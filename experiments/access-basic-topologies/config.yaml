@@ -1,0 +1,55 @@
+# Basic topologies (IEEE Access version): diamond network and two-hop relay.
+# Together with the single-link and virtual-edge runs of
+# experiments/access-verification, these are the four topologies of the
+# topology figure of the paper.
+experiment:
+  name: "access-basic-topologies"
+  description: >
+    End-to-end MI maximization by the projected gradient method (Armijo rule)
+    on two small networks. Diamond: the source reaches the sink through two
+    noisy branches; the two branch precoders share a power budget; the optimum
+    is known in closed form (water-filling on an equivalent single link with
+    colored noise). Two-hop relay: the relay precoding matrix is optimized
+    under a radiated-power constraint handled by whitening; no closed form is
+    used as a reference.
+
+diamond:
+  # S -> A, S -> B, (A, B) -> Y. Controllable: A_as, A_bs with
+  # ||A_as||_F^2 + ||A_bs||_F^2 <= total_power. Fixed: A_ya, A_yb, i.i.d. CN(0,1).
+  # The four matrices are drawn in the order A_as, A_bs, A_ya, A_yb from `seed`
+  # (same seed and order as experiments/access-verification, so A_ya and A_yb
+  # are the matrices of the diamond check there); the first two are discarded.
+  d: 2
+  noise_var: 0.09
+  total_power: 4.0
+  seed: 20261214
+
+relay:
+  # S -> R -> Y:  V_R = H1 V_S + Z_R,  V_Y = H2 F V_R + Z_Y, white source.
+  # Controllable: F with tr(F K_RR F^H) <= p_relay (radiated power), handled
+  # by the whitened variable Fhat = F L, K_RR = L L^H.
+  d: 3
+  channel_sigma2: 1.0
+  noise_var: 0.16
+  p_relay: 3.0
+  channel_seed: 20261216
+
+optimization:               # identical to experiments/access-verification
+  max_iters: 5000
+  eta0: 0.01
+  grow: 1.2
+  shrink: 0.5
+  max_backtrack: 30
+  eta_min: 1.0e-14
+  stop_window: 0
+  stop_rtol: 0.0
+  armijo_sigma: 1.0e-4
+  eta_trial_min: 1.0e-30
+  eta_trial_max: 1.0e+30
+
+initialization:
+  # Start 0 (deterministic). Diamond: A_as = A_bs = scaled identity using the
+  # whole budget. Relay: full-power scalar gain, F = g I with tr(F K F^H) = p_relay.
+  # Starts 1..num_random: i.i.d. CN(0,1) entries scaled to the constraint boundary.
+  num_random: 20
+  seed: 20261212            # start s uses torch.Generator().manual_seed(seed + s)

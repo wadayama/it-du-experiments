@@ -1,0 +1,518 @@
+{
+ "config": {
+  "experiment": {
+   "name": "multihop-relay",
+   "description": "Two sources, nine MIMO relays in three layers, one sink. Each relay applies a relay precoding matrix under its own radiated-power constraint tr(F K F^H) <= P_relay, handled by sequential whitening. The weighted sum-rate U_w = (w1 - w2) I1 + w2 I12 from the sources to the sink is maximized by projected gradient ascent with a backtracking line search and compared with scalar-gain amplify-and-forward relays.\n"
+  },
+  "model": {
+   "n_relay_layers": 3,
+   "layer_width": 3,
+   "d": 4,
+   "edge_prob": 0.6,
+   "skip_decay": 0.5,
+   "channel_sigma2": 1.0,
+   "noise_var": 1.0,
+   "p_relay": 4.0,
+   "network_seed": 7
+  },
+  "weights": [
+   {
+    "name": "w21",
+    "w1": 2.0,
+    "w2": 1.0
+   },
+   {
+    "name": "w11",
+    "w1": 1.0,
+    "w2": 1.0
+   }
+  ],
+  "structures": [
+   "matrix",
+   "scalar"
+  ],
+  "optimization": {
+   "max_iters": 1000,
+   "eta0": 0.01,
+   "grow": 1.2,
+   "shrink": 0.5,
+   "max_backtrack": 30,
+   "eta_min": 1e-14,
+   "stop_window": 0,
+   "stop_rtol": 0.0
+  },
+  "long_run": {
+   "weights": "w21",
+   "structure": "matrix",
+   "max_iters": 20000
+  },
+  "initialization": {
+   "num_random": 20,
+   "seed": 20261212
+  }
+ },
+ "environment": {
+  "timestamp_utc": "2026-12-12T12:04:44+00:00",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "packages": {
+   "torch": "2.15.0",
+   "numpy": "2.5.5",
+   "cvxpy": "1.9.4",
+   "clarabel": "0.11.1",
+   "scipy": "1.18.1",
+   "cmi-dag": "0.6.0"
+  },
+  "cmi_dag_commit": "ba7abaae7ba4a6e82110ea422f60331a67bceb64",
+  "repository": {
+   "commit": "e431f2350739cef854b07922af3ecf2a8af0810c",
+   "dirty": false
+  }
+ },
+ "durations_s": {
+  "w21_matrix_all_starts_s": 220.16747329197824,
+  "w21_scalar_all_starts_s": 208.2625537919812,
+  "w11_matrix_all_starts_s": 179.57809808303136,
+  "w11_scalar_all_starts_s": 86.19995508296415,
+  "long_run_s": 159.9337804579991
+ },
+ "summary": {
+  "network": {
+   "seed_used": 17,
+   "rejected": [
+    {
+     "seed": 7,
+     "reason": "relay 2 has no incoming edge"
+    },
+    {
+     "seed": 8,
+     "reason": "relay 8 has no outgoing edge"
+    },
+    {
+     "seed": 9,
+     "reason": "relay 3 has no incoming edge"
+    },
+    {
+     "seed": 10,
+     "reason": "relay 3 has no outgoing edge"
+    },
+    {
+     "seed": 11,
+     "reason": "relay 9 has no outgoing edge"
+    },
+    {
+     "seed": 12,
+     "reason": "relay 8 has no outgoing edge"
+    },
+    {
+     "seed": 13,
+     "reason": "relay 2 has no incoming edge"
+    },
+    {
+     "seed": 14,
+     "reason": "relay 3 has no incoming edge"
+    },
+    {
+     "seed": 15,
+     "reason": "relay 2 has no incoming edge"
+    },
+    {
+     "seed": 16,
+     "reason": "relay 7 has no outgoing edge"
+    }
+   ],
+   "n_edges": 22,
+   "n_adjacent_edges": 20,
+   "n_skip_edges": 2
+  },
+  "w21": {
+   "w1": 2.0,
+   "w2": 1.0,
+   "conventional_AF": {
+    "U": 4.5533513425131655,
+    "I1_I2_I12": [
+     1.4560490353537106,
+     2.158784632073815,
+     3.097302307159455
+    ]
+   },
+   "matrix": {
+    "start0_final_U": 13.25919250808137,
+    "start0_final_I1_I2_I12": [
+     5.544639125913552,
+     4.362142065888641,
+     7.714553382167819
+    ],
+    "start0_num_iters": 1000,
+    "best_start": 3,
+    "best_final_U": 13.296302420483528,
+    "best_final_I1_I2_I12": [
+     5.558766929352947,
+     4.398004333517082,
+     7.737535491130581
+    ],
+    "all_starts_final_U_min": 13.1298831998937,
+    "all_starts_final_U_median": 13.237485050613465,
+    "all_starts_final_U_max": 13.296302420483528,
+    "final_U_all_starts": [
+     13.25919250808137,
+     13.241318877985606,
+     13.228626804480847,
+     13.296302420483528,
+     13.236388047055279,
+     13.203862669649977,
+     13.21053464078464,
+     13.287816919718546,
+     13.260683054445522,
+     13.236104655067315,
+     13.160002975616688,
+     13.281949068033558,
+     13.217461592973297,
+     13.267544745388541,
+     13.2620836789926,
+     13.237485050613465,
+     13.1298831998937,
+     13.214679480345707,
+     13.253237776631686,
+     13.183446101952478,
+     13.287322309249715
+    ],
+    "stop_reasons": [
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters"
+    ],
+    "num_iters": [
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000
+    ],
+    "max_radiated_power": 4.000000000000002
+   },
+   "scalar": {
+    "start0_final_U": 7.562613239097342,
+    "start0_final_I1_I2_I12": [
+     3.0932680169277305,
+     2.385979151310533,
+     4.469345222169611
+    ],
+    "start0_num_iters": 1000,
+    "best_start": 11,
+    "best_final_U": 7.562613239098882,
+    "best_final_I1_I2_I12": [
+     3.093268294804302,
+     2.3859787933295187,
+     4.46934494429458
+    ],
+    "all_starts_final_U_min": 7.174719274475306,
+    "all_starts_final_U_median": 7.520950846932283,
+    "all_starts_final_U_max": 7.562613239098882,
+    "final_U_all_starts": [
+     7.562613239097342,
+     7.174719274475306,
+     7.56261323909885,
+     7.174719274475342,
+     7.520963691065775,
+     7.518172076646335,
+     7.519444767903023,
+     7.174719274475346,
+     7.174719274475325,
+     7.562613239090737,
+     7.520950846932283,
+     7.562613239098882,
+     7.5626132390982495,
+     7.562613239092752,
+     7.518507020478862,
+     7.562613239078912,
+     7.174719274475358,
+     7.562613239097145,
+     7.518227856093204,
+     7.56261323909834,
+     7.518417016026024
+    ],
+    "stop_reasons": [
+     "max_iters",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "step_underflow",
+     "step_underflow",
+     "max_iters",
+     "max_iters",
+     "step_underflow",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "step_underflow",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters"
+    ],
+    "num_iters": [
+     1000,
+     772,
+     979,
+     793,
+     1000,
+     1000,
+     1000,
+     880,
+     823,
+     1000,
+     1000,
+     982,
+     1000,
+     1000,
+     1000,
+     1000,
+     724,
+     1000,
+     1000,
+     1000,
+     1000
+    ],
+    "max_radiated_power": 4.000000000000003
+   }
+  },
+  "w11": {
+   "w1": 1.0,
+   "w2": 1.0,
+   "conventional_AF": {
+    "U": 3.097302307159455,
+    "I1_I2_I12": [
+     1.4560490353537106,
+     2.158784632073815,
+     3.097302307159455
+    ]
+   },
+   "matrix": {
+    "start0_final_U": 8.088888588831985,
+    "start0_final_I1_I2_I12": [
+     4.370127885738734,
+     5.537891888429019,
+     8.088888588831985
+    ],
+    "start0_num_iters": 1000,
+    "best_start": 20,
+    "best_final_U": 8.194361066625175,
+    "best_final_I1_I2_I12": [
+     4.342532952141201,
+     5.55893311452914,
+     8.194361066625175
+    ],
+    "all_starts_final_U_min": 8.088888588831985,
+    "all_starts_final_U_median": 8.161858497291078,
+    "all_starts_final_U_max": 8.194361066625175,
+    "final_U_all_starts": [
+     8.088888588831985,
+     8.131583129211931,
+     8.187104429195685,
+     8.178760486105837,
+     8.1493762959556,
+     8.145162449805541,
+     8.138618302931441,
+     8.178950185289011,
+     8.163561286753545,
+     8.161858497291078,
+     8.141553417479045,
+     8.173983958413306,
+     8.181144345677193,
+     8.173244717367574,
+     8.158625667076329,
+     8.185665256673357,
+     8.12460734352513,
+     8.141496925122738,
+     8.165612129977633,
+     8.101110990544335,
+     8.194361066625175
+    ],
+    "stop_reasons": [
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters",
+     "max_iters"
+    ],
+    "num_iters": [
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000
+    ],
+    "max_radiated_power": 4.000000000000002
+   },
+   "scalar": {
+    "start0_final_U": 4.617125951527384,
+    "start0_final_I1_I2_I12": [
+     2.8175388902572593,
+     2.8907135410294713,
+     4.617125951527384
+    ],
+    "start0_num_iters": 494,
+    "best_start": 9,
+    "best_final_U": 4.617125951527395,
+    "best_final_I1_I2_I12": [
+     2.81753888908595,
+     2.890713553036004,
+     4.617125951527395
+    ],
+    "all_starts_final_U_min": 4.457388309045525,
+    "all_starts_final_U_median": 4.617125951527374,
+    "all_starts_final_U_max": 4.617125951527395,
+    "final_U_all_starts": [
+     4.617125951527384,
+     4.617125951527387,
+     4.617125951527381,
+     4.457388309045528,
+     4.550754279874094,
+     4.617125951527388,
+     4.617125951527374,
+     4.457388309045525,
+     4.457388309045529,
+     4.617125951527395,
+     4.457388309045526,
+     4.61712595152737,
+     4.617125951527387,
+     4.617125951527385,
+     4.55075427987409,
+     4.617125951527362,
+     4.617125951527381,
+     4.617125951527383,
+     4.550754279874092,
+     4.617125951527381,
+     4.617125951527372
+    ],
+    "stop_reasons": [
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow",
+     "step_underflow"
+    ],
+    "num_iters": [
+     494,
+     427,
+     458,
+     453,
+     454,
+     418,
+     450,
+     575,
+     476,
+     565,
+     570,
+     426,
+     485,
+     446,
+     432,
+     449,
+     452,
+     500,
+     463,
+     494,
+     524
+    ],
+    "max_radiated_power": 4.000000000000003
+   }
+  },
+  "long_run": {
+   "weights": "w21",
+   "structure": "matrix",
+   "num_iters": 20000,
+   "stop_reason": "max_iters",
+   "final_U": 13.316291972919586,
+   "U_at_budget": 13.25919250808137
+  }
+ },
+ "units": "nats"
+}

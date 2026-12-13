@@ -1,0 +1,78 @@
+{
+  "timestamp_utc": "2026-12-13T06:41:03+00:00",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "packages": {
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "cvxpy": "1.9.4",
+    "clarabel": "0.11.1",
+    "scipy": "1.18.1",
+    "cmi-dag": "0.6.0",
+    "pga-toolbox": "0.4.0"
+  },
+  "cmi_dag_commit": "ba7abaae7ba4a6e82110ea422f60331a67bceb64",
+  "repository": {
+    "commit": "7b101c6528e247a5552ed0fca7fd875661a304e9",
+    "dirty": true
+  },
+  "pga_toolbox_commit": "c0e237faa33441633d4856ea54eab78146147f94",
+  "config": {
+    "experiment": {
+      "name": "access-pga-toolbox-check",
+      "description": "Check that the two public libraries alone reproduce results of the paper: cmi-dag (declaration of the DAG, conditional MIs) and pga-toolbox (projected gradient ascent with the Armijo rule along the projection arc, projection onto the power constraint). No code of experiments/common is used. Two problems are solved from the same 21 starting points as the reference experiments, and the final values are compared with the stored results.\n"
+    },
+    "problems": {
+      "single_link": {
+        "reference": "access-verification"
+      },
+      "mac_wsr": {
+        "reference": "access-mac",
+        "weights_name": "w21"
+      }
+    },
+    "optimization": {
+      "c": 0.0001,
+      "shrink": 0.5,
+      "grow": 1.2,
+      "first_trial_step": 0.01,
+      "e_min": 1e-14,
+      "e_max": 1e+30,
+      "max_bt": 30,
+      "max_iter": 5000
+    }
+  },
+  "summary": {
+    "single_link": {
+      "num_starts": 21,
+      "waterfilling": 8.412981167229033,
+      "final_min": 8.412981167229045,
+      "final_max": 8.41298116722907,
+      "max_abs_gap_to_waterfilling": 3.730349362740526e-14,
+      "max_abs_diff_to_reference_runs": 3.019806626980426e-14,
+      "iters_min": 34,
+      "iters_max": 42,
+      "reference_iters_min": 34,
+      "reference_iters_max": 40,
+      "num_starts_with_same_iteration_count": 4
+    },
+    "mac_wsr": {
+      "num_starts": 21,
+      "weights": [
+        2.0,
+        1.0
+      ],
+      "convex_benchmark": 18.786786997840235,
+      "final_min": 18.7867873019649,
+      "final_max": 18.786787301964914,
+      "max_abs_gap_to_convex_benchmark": 3.0412467921792086e-07,
+      "max_abs_diff_to_reference_runs": 1.4210854715202004e-14,
+      "iters_min": 44,
+      "iters_max": 49,
+      "reference_iters_min": 44,
+      "reference_iters_max": 47,
+      "note": "the reference runs stop by a window rule (gain over 50 iterations below 1e-12 |U|); pga-toolbox runs until no step is accepted, so the iteration counts differ"
+    }
+  },
+  "wall_seconds": 1.35
+}

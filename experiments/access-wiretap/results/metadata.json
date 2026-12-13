@@ -1,0 +1,252 @@
+{
+ "config": {
+  "experiment": {
+   "name": "access-wiretap",
+   "description": "MIMO wiretap channel on one fixed channel realization. The precoder F is optimized by projected gradient ascent with a backtracking line search to maximize L_lam = I(S;Y) - lam * I(S;Z) under a total power constraint, for a grid of lam. lam = 1 is an achievable secrecy rate with a Gaussian input; lam = 0 is compared with the water-filling capacity. A separate check with a single-antenna legitimate receiver is compared with the closed-form secrecy capacity.\n"
+  },
+  "model": {
+   "channel_file": "inputs/channel.npz",
+   "noise_var": 1.0,
+   "total_power": 8.0
+  },
+  "sweep": {
+   "lam_grid": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0,
+    3.0,
+    5.0
+   ],
+   "trajectory_lam": 1.0
+  },
+  "misome_check": {
+   "receiver_row": 0
+  },
+  "optimization": {
+   "max_iters": 5000,
+   "eta0": 0.01,
+   "grow": 1.2,
+   "shrink": 0.5,
+   "max_backtrack": 30,
+   "eta_min": 1e-14,
+   "armijo_sigma": 0.0001,
+   "eta_trial_min": 1e-30,
+   "eta_trial_max": 1e+30,
+   "stop_window": 0,
+   "stop_rtol": 0.0
+  },
+  "initialization": {
+   "num_random": 20,
+   "seed": 20261212
+  }
+ },
+ "environment": {
+  "timestamp_utc": "2026-12-13T03:27:08+00:00",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "packages": {
+   "torch": "2.15.0",
+   "numpy": "2.5.5",
+   "cvxpy": "1.9.4",
+   "clarabel": "0.11.1",
+   "scipy": "1.18.1",
+   "cmi-dag": "0.6.0"
+  },
+  "cmi_dag_commit": "ba7abaae7ba4a6e82110ea422f60331a67bceb64",
+  "repository": {
+   "commit": "01def61664f76ec8c5e8f2b81d1c7fa6fac03064",
+   "dirty": true
+  }
+ },
+ "durations_s": {
+  "sweep_s": 27.784470209036954,
+  "misome_s": 1.9940115420031361
+ },
+ "summary": {
+  "sweep": [
+   {
+    "lam": 0.0,
+    "best_L": 8.912476086758065,
+    "worst_L": 8.912476086758051,
+    "IY_at_best": 8.912476086758065,
+    "IZ_at_best": 6.871336466616198,
+    "power_at_best": 8.000000000000005,
+    "num_iters_min": 40,
+    "num_iters_max": 46,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 0.1,
+    "best_L": 8.230850433300477,
+    "worst_L": 8.230850433300462,
+    "IY_at_best": 8.9062600185616,
+    "IZ_at_best": 6.754095852611228,
+    "power_at_best": 8.000000000000004,
+    "num_iters_min": 39,
+    "num_iters_max": 43,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 0.25,
+    "best_L": 7.237240471082825,
+    "worst_L": 7.237240471082817,
+    "IY_at_best": 8.853355369745358,
+    "IZ_at_best": 6.464459594650133,
+    "power_at_best": 7.999999999999998,
+    "num_iters_min": 40,
+    "num_iters_max": 43,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 0.5,
+    "best_L": 5.723084996661832,
+    "worst_L": 5.723084996661822,
+    "IY_at_best": 8.52917781871312,
+    "IZ_at_best": 5.612185644102574,
+    "power_at_best": 7.999999999999998,
+    "num_iters_min": 40,
+    "num_iters_max": 53,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 0.75,
+    "best_L": 4.428516235417668,
+    "worst_L": 4.428516235417657,
+    "IY_at_best": 7.95339263351526,
+    "IZ_at_best": 4.699835197463456,
+    "power_at_best": 8.000000000000002,
+    "num_iters_min": 61,
+    "num_iters_max": 77,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 1.0,
+    "best_L": 3.6707550888961307,
+    "worst_L": 3.6707550888961107,
+    "IY_at_best": 5.7223967048884194,
+    "IZ_at_best": 2.051641615992289,
+    "power_at_best": 8.000000000000002,
+    "num_iters_min": 99,
+    "num_iters_max": 139,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 1.25,
+    "best_L": 3.2376770170810487,
+    "worst_L": 3.237677017081041,
+    "IY_at_best": 5.045266989182602,
+    "IZ_at_best": 1.446071977681243,
+    "power_at_best": 8.000000000000004,
+    "num_iters_min": 94,
+    "num_iters_max": 113,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 1.5,
+    "best_L": 2.927542259924004,
+    "worst_L": 2.9275422599239955,
+    "IY_at_best": 4.53151273858105,
+    "IZ_at_best": 1.0693136524380307,
+    "power_at_best": 8.000000000000002,
+    "num_iters_min": 77,
+    "num_iters_max": 91,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 2.0,
+    "best_L": 2.4990505454131426,
+    "worst_L": 2.4990505454131364,
+    "IY_at_best": 3.8934883311967137,
+    "IZ_at_best": 0.6972188928917855,
+    "power_at_best": 8.000000000000002,
+    "num_iters_min": 81,
+    "num_iters_max": 98,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 3.0,
+    "best_L": 1.9799547001990558,
+    "worst_L": 1.9799547001989644,
+    "IY_at_best": 3.1315809535763863,
+    "IZ_at_best": 0.3838754177924435,
+    "power_at_best": 6.207723989623139,
+    "num_iters_min": 587,
+    "num_iters_max": 628,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   },
+   {
+    "lam": 5.0,
+    "best_L": 1.4306643300864095,
+    "worst_L": 1.4306643300863628,
+    "IY_at_best": 2.4384337898718753,
+    "IZ_at_best": 0.20155389195709317,
+    "power_at_best": 2.962198979333366,
+    "num_iters_min": 469,
+    "num_iters_max": 552,
+    "stop_reasons": [
+     "step_underflow"
+    ]
+   }
+  ],
+  "lam0_vs_waterfilling": {
+   "pga_best": 8.912476086758065,
+   "pga_worst": 8.912476086758051,
+   "waterfilling": 8.912476086758053
+  },
+  "misome": {
+   "closed_form_secrecy_capacity": 1.7850386064646697,
+   "pga_best": 1.785038606464672,
+   "pga_worst": 1.7850386064646677,
+   "pga_all": [
+    1.7850386064646695,
+    1.7850386064646713,
+    1.7850386064646695,
+    1.785038606464669,
+    1.7850386064646697,
+    1.78503860646467,
+    1.7850386064646702,
+    1.78503860646467,
+    1.7850386064646693,
+    1.7850386064646702,
+    1.7850386064646677,
+    1.7850386064646693,
+    1.785038606464668,
+    1.7850386064646708,
+    1.7850386064646702,
+    1.785038606464672,
+    1.7850386064646706,
+    1.785038606464671,
+    1.7850386064646684,
+    1.7850386064646695,
+    1.7850386064646697
+   ]
+  }
+ },
+ "units": "nats"
+}
